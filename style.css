@@ -1,0 +1,137 @@
+:root {
+    --bg: #1d1d2b;
+    --bg2: #26263a;
+    --text: #ffffff;
+    --accent: #00d4ff;
+    --card: #2a2a3d;
+    --success: #4ade80;
+    --error: #f87171;
+}
+
+[data-theme="light"] {
+    --bg: #f1f5f9;
+    --bg2: #ffffff;
+    --text: #1f1f1f;
+    --accent: #0077b6;
+    --card: #ffffff;
+    --success: #16a34a;
+    --error: #dc2626;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: .4s ease-in-out;
+}
+
+.container {
+    max-width: 950px;
+    margin: 40px auto;
+    padding: 35px;
+    background: var(--bg2);
+    border-radius: 20px;
+    box-shadow: 0 0 20px #0006;
+}
+
+.titulo {
+    text-align: center;
+    color: var(--accent);
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.subtitulo {
+    text-align: center;
+    opacity: 0.8;
+}
+
+.theme-toggle {
+    position: fixed;
+    right: 30px;
+    top: 25px;
+    background: var(--accent);
+    border: none;
+    padding: 14px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.grid input {
+    padding: 12px;
+    background: #333546;
+    border: none;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.grid input:focus {
+    outline: 2px solid var(--accent);
+}
+
+.btn-calcular, .btn-reset {
+    margin-top: 20px;
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    transition: 0.3s;
+}
+
+.btn-calcular { background: var(--accent); color: #000; }
+.btn-reset { background: #555; color: #fff; }
+
+.resultado {
+    margin-top: 30px;
+    padding: 18px;
+    background: var(--card);
+    border-left: 5px solid var(--accent);
+    border-radius: 12px;
+    display: none;
+    animation: slideIn .5s ease-out;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.historico-container {
+    margin-top: 40px;
+}
+
+#tabelaHistorico {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#tabelaHistorico th, #tabelaHistorico td {
+    padding: 10px;
+    border-bottom: 1px solid #484848;
+    text-align: center;
+}
+
+.historico-linha {
+    animation: fadeIn 0.5s ease forwards;
+    opacity: 0;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regra de Cramer Interativa</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+
+    <button id="themeToggle" class="theme-toggle">
+        <span class="material-icons">dark_mode</span>
+    </button>
+
+    <div class="container">
+        <h1 class="titulo">Regra de Cramer – Sistema Linear 2×2</h1>
+        <p class="subtitulo">Ferramenta interativa e visual para resolver sistemas lineares.</p>
+
+        <div class="dicas" id="dicasBox">
+            <h3>📘 Dicas Rápidas</h3>
+            <p>Pela Regra de Cramer: cada variável é calculada dividindo-se um determinante auxiliar pelo determinante principal.</p>
+            <p>Se D = 0, o sistema não possui solução única.</p>
+        </div>
+
+        <div class="grid">
+            <input id="a11" type="number" placeholder="a11" title="Coeficiente da primeira equação" />
+            <input id="a12" type="number" placeholder="a12" title="Coeficiente da primeira equação" />
+            <input id="b1" type="number" placeholder="b1" title="Resultado da primeira equação" />
+            <input id="a21" type="number" placeholder="a21" title="Coeficiente da segunda equação" />
+            <input id="a22" type="number" placeholder="a22" title="Coeficiente da segunda equação" />
+            <input id="b2" type="number" placeholder="b2" title="Resultado da segunda equação" />
+        </div>
+
+        <button class="btn-calcular" onclick="calcularSistema()">
+            <span class="material-icons">functions</span> Calcular Sistema
+        </button>
+
+        <button class="btn-reset" onclick="resetSistema()">
+            <span class="material-icons">refresh</span> Resetar Sistema
+        </button>
+
+        <div id="resultado" class="resultado"></div>
+
+        <div class="historico-container">
+            <h3>📜 Histórico</h3>
+            <table id="tabelaHistorico">
+                <thead>
+                    <tr>
+                        <th>a11</th><th>a12</th><th>b1</th>
+                        <th>a21</th><th>a22</th><th>b2</th>
+                        <th>A</th><th>B</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
